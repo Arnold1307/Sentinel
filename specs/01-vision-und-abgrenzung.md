@@ -1,4 +1,4 @@
-# Leitstand 01: Vision und Abgrenzung
+# Sentinel 01: Vision und Abgrenzung
 
 Status: Entwurf · 12.12.2026 · Löst WS-23 ab (A-1 bis A-7); übernimmt aus WS-12 A-12 (Health), A-13 (Backup/Restore), A-14 (Bereitschaftsregel), A-15 (Aufbewahrung)
 
@@ -13,7 +13,7 @@ Status: Entwurf · 12.12.2026 · Löst WS-23 ab (A-1 bis A-7); übernimmt aus WS
 
 ## Ziel
 
-Jeder Dienst hat SLOs als Code, daraus erzeugte Burn-Rate-Alarme und ein Standard-Dashboard. Jeder Alarm erreicht innerhalb von zwei Minuten die zuständige Person und Einsatz. Das Fehlerbudget steuert über Rampe die Auslieferung. Backups werden monatlich wiederhergestellt und protokolliert.
+Jeder Dienst hat SLOs als Code, daraus erzeugte Burn-Rate-Alarme und ein Standard-Dashboard. Jeder Alarm erreicht innerhalb von zwei Minuten die zuständige Person und Phoenix. Das Fehlerbudget steuert über Slipway die Auslieferung. Backups werden monatlich wiederhergestellt und protokolliert.
 
 ## Nutzer und Rollen
 
@@ -22,18 +22,18 @@ Jeder Dienst hat SLOs als Code, daraus erzeugte Burn-Rate-Alarme und ein Standar
 | Betrieb / SRE | pflegt Stack, SLOs, Bereitschaftspläne, Runbooks |
 | Bereitschaft (rotierend) | erhält Alarme, quittiert, eskaliert |
 | Dienstbesitzer | legt SLOs fest, pflegt Runbook |
-| Rampe | fragt Fehlerbudget |
-| Einsatz | erhält Alarme, eröffnet Incidents |
+| Slipway | fragt Fehlerbudget |
+| Phoenix | erhält Alarme, eröffnet Incidents |
 
 ## Abgrenzung
 
 | Nachbar | Grenze |
 |---|---|
-| Einsatz | Leitstand **erkennt und benachrichtigt**. Einsatz **führt** den Incident (Schwere, Rollen, Zeitleiste, Nachbetrachtung). Quittieren eines Alarms ≠ Incident eröffnen. |
-| Rampe | Rampe prüft direkt nach dem Deploy (Health, Smoke im Prüffenster). Leitstand überwacht dauerhaft. Leitstand löst keinen Rollback aus; er meldet, Rampe oder Mensch entscheidet. |
-| Pegel | DORA und Wirkung sind Pegel. SLO-Erreichung je Monat liefert Leitstand als Zahl an Pegel. |
-| company-mcp | bleibt Ereignisspeicher. Der Webhook zieht zu Einsatz um; `alert.*` werden weiterhin im Ereignisspeicher gespeichert (Einsatz bzw. Router sendet). |
-| sdlc-plattform | Golden Path nutzt den Leitstand-Stack (Compose), besitzt ihn aber nicht mehr. |
+| Phoenix | Sentinel **erkennt und benachrichtigt**. Phoenix **führt** den Incident (Schwere, Rollen, Zeitleiste, Nachbetrachtung). Quittieren eines Alarms ≠ Incident eröffnen. |
+| Slipway | Slipway prüft direkt nach dem Deploy (Health, Smoke im Prüffenster). Sentinel überwacht dauerhaft. Sentinel löst keinen Rollback aus; er meldet, Slipway oder Mensch entscheidet. |
+| Tidemark | DORA und Wirkung sind Tidemark. SLO-Erreichung je Monat liefert Sentinel als Zahl an Tidemark. |
+| company-mcp | bleibt Ereignisspeicher. Der Webhook zieht zu Phoenix um; `alert.*` werden weiterhin im Ereignisspeicher gespeichert (Phoenix bzw. Router sendet). |
+| sdlc-plattform | Golden Path nutzt den Sentinel-Stack (Compose), besitzt ihn aber nicht mehr. |
 
 ## Recherche: Stand der Praxis
 

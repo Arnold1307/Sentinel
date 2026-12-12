@@ -1,4 +1,4 @@
-# Leitstand 03: SLO-Format, Router, APIs und Ereignisse
+# Sentinel 03: SLO-Format, Router, APIs und Ereignisse
 
 Status: Entwurf · 12.12.2026
 
@@ -45,9 +45,9 @@ channels: { email: true, teams_webhook_ref: TEAMS_WEBHOOK_PLATTFORM }
 |---|---|---|
 | `POST /api/v1/alerts` | Alertmanager-Webhook (Header-Token aus File-Secret, wie heute) | Alertmanager |
 | `POST /api/v1/alerts/{id}/ack` | Quittung (signierter Link oder angemeldet) | Bereitschaft |
-| `GET /api/v1/oncall/{team}/now` | Wer ist zuständig | angemeldet, Einsatz |
-| `GET /api/v1/error-budget/{service}` | Budget je SLO | `ops.read` (Rampe, Pegel) |
-| `GET /api/v1/slo-report?month=` | SLO-Erreichung je Dienst und Monat | `ops.read` (Pegel) |
+| `GET /api/v1/oncall/{team}/now` | Wer ist zuständig | angemeldet, Phoenix |
+| `GET /api/v1/error-budget/{service}` | Budget je SLO | `ops.read` (Slipway, Tidemark) |
+| `GET /api/v1/slo-report?month=` | SLO-Erreichung je Dienst und Monat | `ops.read` (Tidemark) |
 
 ## Ereignisse
 
@@ -58,12 +58,12 @@ channels: { email: true, teams_webhook_ref: TEAMS_WEBHOOK_PLATTFORM }
 | `release.deployed` / `release.rolled_back` | konsumiert (Feed) | Grafana-Annotation (Deploy-Markierung) |
 | `incident.opened` / `incident.resolved` | konsumiert (Feed) | Anzeige im Dashboard, Stille für Folgealarme desselben Dienstes (Inhibition) |
 
-Weiterleitung an Einsatz: Page-Alarme sind eine **Übergabe mit Annahmepflicht** (`sdlc-kette.md` 6.1). Der Router sendet per HTTP an Einsatz (`POST /api/v1/alerts` dort) mit Outbox und erwartet `sdlc-receipt/v1`. Ticket-Alarme gehen nur in den Ereignisspeicher.
+Weiterleitung an Phoenix: Page-Alarme sind eine **Übergabe mit Annahmepflicht** (`sdlc-kette.md` 6.1). Der Router sendet per HTTP an Phoenix (`POST /api/v1/alerts` dort) mit Outbox und erwartet `sdlc-receipt/v1`. Ticket-Alarme gehen nur in den Ereignisspeicher.
 
 ## Änderungen bei Nachbarn
 
 - **company-mcp:** `IncidentWebhookController` und `AlertmanagerEventMapper` werden nach Übergangszeit abgeschaltet; `alert.*` kommen vom Router über `POST /api/v1/events`.
-- **Einsatz:** Empfang von Page-Alarmen mit Receipt.
-- **Rampe:** Fehlerbudget-Regel; Deploy-Markierung über Feed.
+- **Phoenix:** Empfang von Page-Alarmen mit Receipt.
+- **Slipway:** Fehlerbudget-Regel; Deploy-Markierung über Feed.
 - **Alle Dienste:** RED-Metriken, Health-Konvention, `service`-Label.
-- **Katalog:** Felder `slo`, `runbook`, `dashboard` zeigen auf Pfade im Leitstand-Repo statt `observability/…` in sdlc-plattform; `catalog-check.py` braucht dafür Pfade relativ zum Leitstand (Anpassung).
+- **Katalog:** Felder `slo`, `runbook`, `dashboard` zeigen auf Pfade im Sentinel-Repo statt `observability/…` in sdlc-plattform; `catalog-check.py` braucht dafür Pfade relativ zum Sentinel (Anpassung).

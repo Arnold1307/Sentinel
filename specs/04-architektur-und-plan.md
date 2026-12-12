@@ -1,4 +1,4 @@
-# Leitstand 04: Architektur und Umsetzungsplan
+# Sentinel 04: Architektur und Umsetzungsplan
 
 Status: Entwurf · 12.12.2026
 
@@ -17,7 +17,7 @@ Status: Entwurf · 12.12.2026
 ## Aufbau
 
 ```
-leitstand/
+sentinel/
   stack/                # compose.yml, otel-collector.yaml, prometheus.yml, tempo.yaml, loki.yaml, alertmanager/
   slo/                  # <dienst>.yaml (Sloth)
   rules/generated/      # von Sloth erzeugt, nicht von Hand
@@ -26,7 +26,7 @@ leitstand/
   runbooks/
   oncall/               # Pläne je Team
   backup/               # Jobs und Wiederherstellungsprobe
-  src/leitstand/        # Python: router (FastAPI), error_budget, lint (metrics, rules, health), dashboards
+  src/sentinel/        # Python: router (FastAPI), error_budget, lint (metrics, rules, health), dashboards
   tests/
 ```
 
@@ -38,23 +38,23 @@ leitstand/
 | `observability/slo/*.yaml` | `slo/` | umschreiben ins Sloth-Format |
 | `observability/alerting/rules` | `rules/` | Vergleich alt/neu als Test |
 | `observability/dashboards`, `runbooks` | gleichnamig | Katalogpfade anpassen |
-| `observability/scripts/probe.py`, `slo-rules.py` | `src/leitstand/` | `slo-rules.py` nur bis Sloth-Abnahme |
+| `observability/scripts/probe.py`, `slo-rules.py` | `src/sentinel/` | `slo-rules.py` nur bis Sloth-Abnahme |
 | `observability/NACHWEIS.md` | `docs/` | historischer Nachweis 02.12. |
 
 ## Meilensteine
 
 | M | Inhalt | Fertig, wenn |
 |---|---|---|
-| M0 | Specs frei, Übernahme der Dateien, Golden Path zeigt auf Leitstand | Golden-Path-Lauf mit `--check-trace` grün wie am 02.12. |
+| M0 | Specs frei, Übernahme der Dateien, Golden Path zeigt auf Sentinel | Golden-Path-Lauf mit `--check-trace` grün wie am 02.12. |
 | M1 | Sloth-Format, erzeugte Regeln, Runbook-Lint, Blackbox, Dashboards generiert | AK-1, AK-5, AK-7 grün |
-| M2 | Router mit Plan, Quittung, Eskalation, Übergabe an Einsatz; Fehlerbudget-API | AK-2, AK-3, AK-4 grün |
-| M3 | Dauerhaft laufende Instanz (Server aus Rampe M2), Backup und Probe, Besitzer im Katalog | AK-6 grün; erste Bereitschaftswoche mit echtem Plan |
+| M2 | Router mit Plan, Quittung, Eskalation, Übergabe an Phoenix; Fehlerbudget-API | AK-2, AK-3, AK-4 grün |
+| M3 | Dauerhaft laufende Instanz (Server aus Slipway M2), Backup und Probe, Besitzer im Katalog | AK-6 grün; erste Bereitschaftswoche mit echtem Plan |
 
 ## Abhängigkeiten
 
-- Einsatz M1 (Empfang mit Receipt) für AK-2; bis dahin geht der Router zusätzlich an company-mcp wie heute.
-- Rampe (Server, `release.deployed` echt) für M3.
-- Pforte: Identitäten für Pläne, Webhook-Geheimnisse.
+- Phoenix M1 (Empfang mit Receipt) für AK-2; bis dahin geht der Router zusätzlich an company-mcp wie heute.
+- Slipway (Server, `release.deployed` echt) für M3.
+- Portcullis: Identitäten für Pläne, Webhook-Geheimnisse.
 - Katalog: Besitzer je Dienst benennen (offen seit 13.11.).
 
 ## Risiken
