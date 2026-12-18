@@ -1,5 +1,9 @@
 # Sentinel 03: SLO-Format, Router, APIs und Ereignisse
 
+## Dokumentation
+
+[README](../README.md) · [Einführung](../INTRODUCTION.md) · [Architekturbild](../docs/overview.svg)
+
 Status: Entwurf · 12.12.2026
 
 ## SLO-Datei (Sloth-Format, Beispiel)

@@ -1,5 +1,9 @@
 # Sentinel – Service-Ziele, Alarmierung und Bereitschaft
 
+![Geplanter Daten- und Alarmfluss](docs/overview.svg)
+
+**Einstieg:** [Einführung](INTRODUCTION.md) · [Architekturbild](docs/overview.svg) · [Anforderungen](specs/02-anforderungen.md) · [Umsetzungsplan](specs/04-architektur-und-plan.md)
+
 > **Name:** Wache: beobachtet SLOs und schlägt Alarm. (Arbeitstitel bis 12.12.2026: Leitstand)
 
 > Status: **Entwurf** (Specs zur Freigabe, kein Code) · Phase 10 der SDLC-Kette · Angelegt 12.12.2026 · Herkunft: WS-23, WS-02, WS-12 A-12 bis A-15 · Entscheidung: `sdlc-plattform/adr/ADR-005-phasenprojekte.md`
