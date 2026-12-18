@@ -2,6 +2,10 @@
 
 ![Geplanter Daten- und Alarmfluss](docs/overview.svg)
 
+> **Lokale Testkonten:** Nicht anwendbar. Dieses Repository enthaelt derzeit
+> Spezifikationen, keine laufende App oder Login-Seite; synthetische Betriebsdaten
+> und ein authentifizierter Screenshot waeren hier irrefuehrend.
+
 **Einstieg:** [Einführung](INTRODUCTION.md) · [Architekturbild](docs/overview.svg) · [Anforderungen](specs/02-anforderungen.md) · [Umsetzungsplan](specs/04-architektur-und-plan.md)
 
 > **Name:** Wache: beobachtet SLOs und schlägt Alarm. (Arbeitstitel bis 12.12.2026: Leitstand)
