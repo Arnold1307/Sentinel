@@ -28,3 +28,9 @@ als laufende Dienste in diesem Repo belegt.
 [Anforderungen](specs/02-anforderungen.md) ·
 [Schnittstellen](specs/03-schnittstellen-und-ereignisse.md) ·
 [Plan](specs/04-architektur-und-plan.md)
+
+## Lokale Testdaten
+
+Dieses Spezifikations-Repository hat keine Runtime, Nutzerkonten oder
+authentifizierbare Oberfläche. Betriebsdaten bleiben ein Entwurfsgegenstand;
+Details: [docs/local-demo.md](docs/local-demo.md).
