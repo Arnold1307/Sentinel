@@ -1,5 +1,9 @@
 # Sentinel 01: Vision und Abgrenzung
 
+## Dokumentation
+
+[README](../README.md) · [Einführung](../INTRODUCTION.md) · [Architekturbild](../docs/overview.svg)
+
 Status: Entwurf · 12.12.2026 · Löst WS-23 ab (A-1 bis A-7); übernimmt aus WS-12 A-12 (Health), A-13 (Backup/Restore), A-14 (Bereitschaftsregel), A-15 (Aufbewahrung)
 
 ## Problem

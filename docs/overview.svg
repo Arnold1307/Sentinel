@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">Sentinel: geplanter Beobachtungs- und Alarmfluss</title>
+  <desc id="desc">Telemetrie und SLOs speisen Regeln und Dashboards. Alarme gehen über den Bereitschaftsrouter an Menschen und Phoenix; das Fehlerbudget dient Slipway.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#50d4bf"/></marker></defs>
+  <rect width="1200" height="500" rx="24" fill="#101d2e"/>
+  <text x="50" y="58" fill="#f3f8fc" font-family="sans-serif" font-size="30" font-weight="700">SENTINEL  /  Betrieb im Blick</text>
+  <text x="50" y="89" fill="#a9bdcd" font-family="sans-serif" font-size="17">ZIELBILD · Entwurf, kein Sentinel-Dienst implementiert</text>
+  <g fill="#1c3045" stroke="#3b6075" stroke-width="2">
+    <rect x="50" y="145" width="245" height="110" rx="14"/><rect x="370" y="145" width="265" height="110" rx="14"/>
+    <rect x="715" y="125" width="210" height="110" rx="14"/><rect x="965" y="125" width="185" height="110" rx="14"/>
+    <rect x="715" y="300" width="210" height="110" rx="14"/><rect x="965" y="300" width="185" height="110" rx="14"/>
+  </g>
+  <g font-family="sans-serif" fill="#f3f8fc" font-size="19" font-weight="700">
+    <text x="70" y="182">Dienste + SLOs</text><text x="390" y="182">Messen + Regeln</text><text x="735" y="162">Alarm-Router</text><text x="985" y="162">Phoenix</text><text x="735" y="337">Fehlerbudget</text><text x="985" y="337">Slipway</text>
+  </g>
+  <g font-family="sans-serif" fill="#b9cddd" font-size="15">
+    <text x="70" y="212">OTLP · SLO als Code</text><text x="390" y="212">Metriken · Burn-Rate</text><text x="735" y="192">Plan · Quittung</text><text x="985" y="192">Incident führen</text><text x="735" y="367">Status je Dienst</text><text x="985" y="367">Deploy-Regel</text>
+  </g>
+  <g fill="none" stroke="#50d4bf" stroke-width="3" marker-end="url(#arrow)"><path d="M295 200H370"/><path d="M635 180H715"/><path d="M925 180H965"/><path d="M635 220H665V355H715"/><path d="M925 355H965"/></g>
+  <text x="50" y="458" fill="#8fa9bb" font-family="sans-serif" font-size="15">Bereitschaft benachrichtigen · Dashboard und Deploy-Markierungen · kein automatischer Rollback durch Sentinel</text>
+</svg>
