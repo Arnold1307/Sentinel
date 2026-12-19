@@ -55,3 +55,9 @@ Grafana LGTM-Bausteine (Prometheus, Loki, Tempo, Grafana), OpenTelemetry Collect
 ## Stand
 
 Nur Specs. Übernimmt in M1 `sdlc-plattform/observability/` vollständig (SLO-Dateien, Regeln, Dashboards, Runbooks, Alertmanager, Prober). Lokal belegt am 02.12.2026: Alertmanager → company-mcp mit File-Secrets.
+
+## Engineering-Leitfaden und Agenten
+
+- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
+- [Agent-Anweisungen](AGENTS.md)
+- [Skills](.agents/skills/) und [Agents](.agents/agents/)

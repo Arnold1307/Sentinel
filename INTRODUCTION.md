@@ -34,3 +34,9 @@ als laufende Dienste in diesem Repo belegt.
 Dieses Spezifikations-Repository hat keine Runtime, Nutzerkonten oder
 authentifizierbare Oberfläche. Betriebsdaten bleiben ein Entwurfsgegenstand;
 Details: [docs/local-demo.md](docs/local-demo.md).
+
+## Engineering-Leitfaden und Agenten
+
+- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
+- [Agent-Anweisungen](AGENTS.md)
+- [Skills](.agents/skills/) und [Agents](.agents/agents/)
