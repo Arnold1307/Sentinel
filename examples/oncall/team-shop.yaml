@@ -1,0 +1,11 @@
+team: team-shop
+timezone: Europe/Berlin
+rotation: { start: 2026-12-07, handover: "MON 09:00" }   # wöchentlich ab diesem Tag
+members: [anna@example.org, ben@example.org, cem@example.org]
+team_lead: lea@example.org
+overrides:
+  - { member: cem@example.org, from: 2026-12-21, to: 2026-12-27, replaced_by: anna@example.org }
+escalation:
+  - { after_min: 0, notify: oncall }
+  - { after_min: 15, notify: next_in_rotation }
+  - { after_min: 30, notify: team_lead }

@@ -1,0 +1,16 @@
+version: "prometheus/v1"
+service: "shop-backend"
+labels: { owner: "team-shop" }
+slos:
+  - name: "availability"
+    objective: 99.5
+    description: "Anteil erfolgreicher HTTP-Anfragen"
+    sli:
+      events:
+        error_query: sum(rate(http_server_requests_seconds_count{service="shop-backend",status=~"5.."}[{{.window}}]))
+        total_query: sum(rate(http_server_requests_seconds_count{service="shop-backend"}[{{.window}}]))
+    alerting:
+      name: ShopVerfuegbarkeit
+      annotations: { runbook_url: "examples/runbooks/shop-backend.md" }
+      page_alert: { labels: { severity: page } }
+      ticket_alert: { labels: { severity: ticket } }

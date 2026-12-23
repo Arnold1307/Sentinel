@@ -2,7 +2,15 @@
 
 ## Zweck und aktueller Stand
 
-Sentinel beschreibt Service-Ziele, Alarmierung und Bereitschaft innerhalb der SDLC-Plattform. Laut [README](../README.md) liegt hier ein Entwurf vor, keine ausführbare Monitoring- oder Alerting-Anwendung. Zielwerte und Abläufe in den Specs sind nicht automatisch produktive SLOs oder Einsatzregeln.
+Sentinel ist ein Kommandozeilen-Werkzeug in Python (`src/sentinel/`) mit Tests und Demo. Die Specs beschreiben ein weiter gefasstes Zielbild. Was davon fehlt oder bewusst anders gelöst ist, steht im [README unter Grenzen](../README.md#grenzen).
+
+## Regeln für den Code
+
+- Python 3.12, so wenig Abhängigkeiten wie möglich. Fertige Werkzeuge aufrufen, nicht nachbauen.
+- Neues Verhalten zuerst als Test. `pytest` und `python demo/run_demo.py` müssen grün sein.
+- Fehlt ein Beleg, ist das Ergebnis „nicht belegt“, nie „in Ordnung“.
+- Fremde Eingaben nie durch eine Shell geben, Geheimnisse und Personendaten nie ausgeben.
+- Neue oder geänderte Ereignisse brauchen Schema und Fixture in `sdlc-contracts`.
 
 ## Verbindliche Dokumente
 
@@ -21,9 +29,9 @@ Die [Übersichtsgrafik](overview.svg) ist eine Orientierungshilfe, keine normati
 2. Metrik, Ziel, Zeitfenster, Messquelle und betroffenen Dienst eindeutig benennen, soweit durch die Anforderungen gedeckt.
 3. Alarmereignisse, Zuständigkeit, Empfänger und Schnittstellen konsistent dokumentieren.
 4. Keine produktiven Grenzwerte, Bereitschaftspläne, Pager-Ziele oder vorhandenen Dashboards erfinden. Datenschutz und Alarmrauschen als offene Aspekte markieren, wenn nicht entschieden.
-5. Links prüfen und `git diff --check` ausführen; es gibt keine Laufzeit in diesem Spezifikations-Repository.
+5. Links prüfen, `pytest`, `python demo/run_demo.py` und `git diff --check` ausführen.
 
 ## Abgrenzung
 
-Der [lokale Testumfang](local-demo.md) dokumentiert den heutigen Stand. Sentinel spezifiziert Verfügbarkeit und Reaktion; Incident-Lernen gehört in Phoenix, während Auslieferung in Slipway beschrieben wird.
+Die [Demo](local-demo.md) zeigt, was lokal läuft. Sentinel spezifiziert Verfügbarkeit und Reaktion; Incident-Lernen gehört in Phoenix, während Auslieferung in Slipway beschrieben wird.
 
