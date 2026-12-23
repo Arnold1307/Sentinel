@@ -1,5 +1,7 @@
 # Sentinel 03: SLO-Format, Router, APIs und Ereignisse
 
+> Umsetzungsstand 22.12.2026: Diese Spec beschreibt das Zielbild. Version 0.1.0 setzt einen Teil davon als Kommandozeile um, siehe [README](../README.md#grenzen).
+
 ## Dokumentation
 
 [README](../README.md) · [Einführung](../INTRODUCTION.md) · [Architekturbild](../docs/overview.svg)

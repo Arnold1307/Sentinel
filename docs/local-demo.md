@@ -1,11 +1,14 @@
-# Sentinel: lokaler Testumfang
+# Sentinel: Demo und lokale Daten
 
-Weiterführende Projekt- und Änderungsregeln: [Engineering- und Spezifikationsleitfaden](engineering-guide.md).
+```bash
+pip install -e ".[test]"
+python demo/run_demo.py
+pytest
+```
 
-Sentinel enthält Spezifikationen für SLOs, Alarmierung und Bereitschaft, aber
-keine laufende Anwendung oder ausführbare Runtime-Tests. Es gibt keine
-Testkonten, generierten Betriebsdaten oder Login-Oberfläche.
+Die Demo nutzt nur erfundene Daten (`example.org`) und schreibt nach `out/demo`. Der Ordner wird bei jedem Lauf neu
+angelegt und nicht eingecheckt. Weicht ein Schritt vom erwarteten Exit-Code ab, bricht sie ab; die CI führt sie deshalb mit aus.
 
-Ein authentifizierter UI-Screenshot wäre daher irreführend. Aktuelle
-Anforderungen und Abgrenzung: [README](../README.md) und
-[INTRODUCTION](../INTRODUCTION.md).
+Es gibt keine Anwendung mit Login und daher keine Testkonten.
+
+Regeln für Änderungen: [Engineering-Leitfaden](engineering-guide.md) · [README](../README.md)

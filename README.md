@@ -1,63 +1,62 @@
-# Sentinel – Service-Ziele, Alarmierung und Bereitschaft
+# Sentinel – Betrieb, SLOs und Bereitschaft
 
-![Geplanter Daten- und Alarmfluss](docs/overview.svg)
+> **Ein aufgebrauchtes Fehlerbudget stoppt das nächste Release, nicht nur eine Kurve im Dashboard.**
 
-> **Lokale Testkonten:** Nicht anwendbar. Dieses Repository enthaelt derzeit
-> Spezifikationen, keine laufende App oder Login-Seite; synthetische Betriebsdaten
-> und ein authentifizierter Screenshot waeren hier irrefuehrend.
-> [Lokaler Testdaten- und Funktionsumfang](docs/local-demo.md).
+Aus einer SLO-Datei im Sloth-Format erzeugt Sentinel Prometheus-Regeln mit mehreren Zeitfenstern. Jeder Alarm braucht ein Runbook, das es wirklich gibt. Die Bereitschaft steht als Datei im Repo und wird auf Lücken geprüft.
 
-**Einstieg:** [Einführung](INTRODUCTION.md) · [Architekturbild](docs/overview.svg) · [Anforderungen](specs/02-anforderungen.md) · [Umsetzungsplan](specs/04-architektur-und-plan.md)
+Status: **erste Version (0.1.0)**, Kommandozeile und GitHub Action, noch ohne Einsatz in einem fremden Team · Phase 10 der SDLC-Kette · MIT
 
-> **Name:** Wache: beobachtet SLOs und schlägt Alarm. (Arbeitstitel bis 12.12.2026: Leitstand)
+## In zwei Minuten ausprobieren
 
-> Status: **Entwurf** (Specs zur Freigabe, kein Code) · Phase 10 der SDLC-Kette · Angelegt 12.12.2026 · Herkunft: WS-23, WS-02, WS-12 A-12 bis A-15 · Entscheidung: `sdlc-plattform/adr/ADR-005-phasenprojekte.md`
+Braucht Python 3.12 oder neuer. Kein Server, kein Konto.
 
-## In einfachen Worten
-
-Der Sentinel beobachtet die laufenden Dienste und merkt, wenn etwas schiefgeht, bevor es viele Nutzer merken. Jeder Dienst hat messbare Service-Ziele (SLOs) als Datei. Daraus entstehen Burn-Rate-Alarme, Dashboards und ein Fehlerbudget. Ein Alarm geht an die Person, die laut Bereitschaftsplan gerade zuständig ist, und an Phoenix, der den Incident führt. Der Sentinel sagt außerdem der Slipway, ob ein Dienst gerade so viel Fehlerbudget verbraucht hat, dass nur noch Fixes ausgeliefert werden sollen.
-
-**Beispiel:** Nach dem Deploy von `shop-backend 3.3.0` (Markierung im Dashboard) steigt die Fehlerquote. Der schnelle Burn-Rate-Alarm (Budgetverbrauch 14-fach über 1 h und 5 min) feuert. Alertmanager schickt ihn an den Bereitschafts-Router. Der schaut in `oncall/plattform.yaml` nach, wer diese Woche zuständig ist, und benachrichtigt die Person per Teams und E-Mail. Gleichzeitig eröffnet Phoenix `INC-2026-17`. Das Fehlerbudget sinkt unter 0, und Slipway blockiert weitere Feature-Releases.
-
-## Was der Sentinel macht und was nicht
-
-| Macht | Macht nicht |
-|---|---|
-| Observability-Stack als Code (OTel Collector, Prometheus, Tempo, Loki, Grafana, Alertmanager) | Incident-Ablauf, Rollen, Nachbetrachtung (Phoenix) |
-| SLO als Code je Dienst, daraus Recording Rules und Multi-Window-Multi-Burn-Rate-Alarme | Business-KPIs und DORA (Tidemark) |
-| Standard-Dashboards, Deploy-Markierungen | Deploy und Rollback (Slipway) |
-| Synthetische Prüfungen (Blackbox) | Sicherheitsüberwachung (Aegis) |
-| Bereitschaftsplan als Code, Alarm-Router mit Eskalation | Telefon-/SMS-Alarmierung im Eigenbau |
-| Fehlerbudget-API, `slo.budget_exhausted` | |
-| Runbooks je Dienst, Backup- und Wiederherstellungsprobe | |
-
-## Stellung in der Kette
-
-```
-Slipway release.deployed ──► Sentinel (Markierung)
-Dienste (OTLP) ──► Sentinel ──alert.firing──► Phoenix (Incident), company-mcp
-                            ──Fehlerbudget──► Slipway
+```bash
+git clone https://github.com/Arnold1307/Sentinel.git && cd Sentinel
+pip install -e ".[test]"
+python demo/run_demo.py     # erfundene Daten, Ergebnis in out/demo
 ```
 
-## Specs
+Im eigenen Repo:
 
-| Datei | Inhalt |
+```bash
+sentinel lint slo/shop.yaml
+```
+
+## Befehle
+
+| Befehl | Zweck |
 |---|---|
-| [specs/01-vision-und-abgrenzung.md](specs/01-vision-und-abgrenzung.md) | Problem, Ziel, Abgrenzung, Recherche |
-| [specs/02-anforderungen.md](specs/02-anforderungen.md) | Anforderungen und Akzeptanzkriterien |
-| [specs/03-schnittstellen-und-ereignisse.md](specs/03-schnittstellen-und-ereignisse.md) | SLO-Format, Router, APIs, Ereignisse |
-| [specs/04-architektur-und-plan.md](specs/04-architektur-und-plan.md) | Aufbau, Werkzeuge, Meilensteine, Risiken |
+| `sentinel lint <slo…>` | SLO-Dateien und Runbook-Verweise prüfen |
+| `sentinel rules <slo…>` | Aufzeichnungs- und Alarmregeln für Prometheus erzeugen |
+| `sentinel budget <slo> --prometheus …` | verbleibendes Budget, Beleg für `slipway check --budget` |
+| `sentinel oncall <plan> [--at …] [--check]` | Wer hat Bereitschaft, und wo sind Lücken? |
 
-## Geplanter Stack
+Exit-Codes: `0` in Ordnung, `1` Befund, `2` Fehler im Aufruf oder in einer Datei.
 
-Grafana LGTM-Bausteine (Prometheus, Loki, Tempo, Grafana), OpenTelemetry Collector, Alertmanager, Blackbox Exporter; Sloth-kompatibles SLO-Format; Python 3.12 für Bereitschafts-Router, Fehlerbudget-API und Regelgenerator.
+Sentinel schreibt Ereignisse nach `sdlc-event/v1` in eine Datei (`--events`). Prüfen und zustellen übernimmt `sdlc-events` aus [sdlc-contracts](https://github.com/Arnold1307/sdlc-contracts).
 
-## Stand
+**Nachgewiesen:** Mit `promtool` geprüft: 10 Regeln gültig, Alarm bei 20 % Fehlern, Ruhe bei 0,1 %.
 
-Nur Specs. Übernimmt in M1 `sdlc-plattform/observability/` vollständig (SLO-Dateien, Regeln, Dashboards, Runbooks, Alertmanager, Prober). Lokal belegt am 02.12.2026: Alertmanager → company-mcp mit File-Secrets.
+## In GitHub Actions
 
-## Engineering-Leitfaden und Agenten
+```yaml
+permissions: { contents: read }
+steps:
+  - uses: actions/checkout@v7
+  - uses: Arnold1307/Sentinel@main     # für den Betrieb auf einen Commit festlegen
+    with:
+      args: lint slo/shop.yaml
+```
 
-- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
-- [Agent-Anweisungen](AGENTS.md)
-- [Skills](.agents/skills/) und [Agents](.agents/agents/)
+## Grenzen
+
+- Sentinel verschickt keine Alarme. Das macht Alertmanager.
+- Kein Dashboard und kein Alarm-Router, anders als in den Specs.
+
+## Mehr
+
+- [Einführung](INTRODUCTION.md) und [Demo im Detail](docs/local-demo.md)
+- [Engineering-Leitfaden](docs/engineering-guide.md) und [Agent-Anweisungen](AGENTS.md)
+- [Zielbild als Grafik](docs/overview.svg). Es zeigt mehr, als heute umgesetzt ist.
+- Specs: [01](specs/01-vision-und-abgrenzung.md), [02](specs/02-anforderungen.md), [03](specs/03-schnittstellen-und-ereignisse.md), [04](specs/04-architektur-und-plan.md). Sie beschreiben das Ziel; bei Abweichungen gilt der Code und der Abschnitt „Grenzen“.
+- Alle Werkzeuge zusammen: `python chain-demo/run.py` in [sdlc-plattform](https://github.com/Arnold1307/sdlc-plattform)

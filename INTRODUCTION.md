@@ -1,42 +1,23 @@
 # Einstieg in Sentinel
 
-Sentinel soll Service-Ziele und Alarmierung verantworten: Messdaten und SLOs
-führen zu Alarmen, die Bereitschaft und Phoenix erreichen; Slipway soll das
-Fehlerbudget für Release-Entscheidungen abfragen.
+Ein aufgebrauchtes Fehlerbudget stoppt das nächste Release, nicht nur eine Kurve im Dashboard.
 
-![Geplanter Sentinel-Fluss](docs/overview.svg)
+1. Die Demo starten: `python demo/run_demo.py`. Sie zeigt den guten und den schlechten Fall.
+2. Das Werkzeug auf ein eigenes Repo loslassen: `sentinel lint slo/shop.yaml`.
+3. Bei Interesse in die CI nehmen, siehe [README](README.md#in-github-actions).
 
-## Stand und erster Schritt
+Was Sentinel nicht kann, steht im [README unter Grenzen](README.md#grenzen).
 
-Dieses Repository enthält **Entwürfe, keinen Sentinel-Code**. Es gibt hier
-keinen installierbaren Dienst oder ausführbaren Schnellstart. Die im
-Plattformprojekt vorhandenen Observability-Bausteine sind ein Ausgangspunkt,
-keine bereits erfolgte Übernahme und kein Nachweis eines Dauerbetriebs.
+## Aufbau
 
-1. [Vision und Abgrenzung](specs/01-vision-und-abgrenzung.md) lesen: Sentinel erkennt und benachrichtigt; Phoenix führt Incidents.
-2. [Anforderungen und Akzeptanzkriterien](specs/02-anforderungen.md) prüfen, insbesondere Router, Quittung und Fehlerbudget.
-3. [Schnittstellen und Ereignisse](specs/03-schnittstellen-und-ereignisse.md) und [Architektur und Meilensteine](specs/04-architektur-und-plan.md) für geplante Verträge und Abhängigkeiten lesen.
+Code in `src/sentinel/`, Tests in `tests/`:
 
-Page-Alarme sollen mit Receipt an Phoenix übergeben werden; die geplante
-Budget-API soll Slipway unterstützen. Beide Integrationen sind Zielbild, nicht
-als laufende Dienste in diesem Repo belegt.
+- `budget.py`: Wie viel Fehlerbudget ist übrig? Antwort für Slipway und für Menschen.
+- `cli.py`: Betriebsziele als Code. Exit-Codes: 0 in Ordnung, 1 Befund, 2 Fehler.
+- `events.py`: Ereignisse im Umschlag sdlc-event/v1. Werkzeuge schreiben JSON-Zeilen; gesendet wird getrennt.
+- `oncall.py`: Bereitschaftsplan als Datei: Wer ist jetzt dran, und wer nach 15 Minuten?
+- `rules.py`: Prometheus-Regeln aus SLOs: mehrere Fenster, mehrere Verbrauchsraten (Google SRE Workbook, Kapitel 5).
+- `slo.py`: SLO-Dateien im Sloth-Format (prometheus/v1) lesen und prüfen.
 
-## Dokumentation
-
-[README](README.md) · [Architekturbild](docs/overview.svg) ·
-[Vision](specs/01-vision-und-abgrenzung.md) ·
-[Anforderungen](specs/02-anforderungen.md) ·
-[Schnittstellen](specs/03-schnittstellen-und-ereignisse.md) ·
-[Plan](specs/04-architektur-und-plan.md)
-
-## Lokale Testdaten
-
-Dieses Spezifikations-Repository hat keine Runtime, Nutzerkonten oder
-authentifizierbare Oberfläche. Betriebsdaten bleiben ein Entwurfsgegenstand;
-Details: [docs/local-demo.md](docs/local-demo.md).
-
-## Engineering-Leitfaden und Agenten
-
-- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
-- [Agent-Anweisungen](AGENTS.md)
-- [Skills](.agents/skills/) und [Agents](.agents/agents/)
+Die [Specs](specs/) beschreiben das Zielbild und sind weiter gefasst als der Code. Regeln für Änderungen stehen im
+[Engineering-Leitfaden](docs/engineering-guide.md).
