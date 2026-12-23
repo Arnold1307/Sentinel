@@ -6,6 +6,12 @@ Aus einer SLO-Datei im Sloth-Format erzeugt Sentinel Prometheus-Regeln mit mehre
 
 Status: **erste Version (0.1.0)**, Kommandozeile und GitHub Action, noch ohne Einsatz in einem fremden Team · Phase 10 der SDLC-Kette · MIT
 
+## So sieht es aus
+
+![Sentinel-Demo: SLO geprüft, Regeln erzeugt, Bereitschaft abgefragt](docs/screenshots/demo.png)
+
+**Was du siehst:** Eine SLO-Datei wird geprüft und in Prometheus-Regeln übersetzt. `oncall` beantwortet, wen man um 3 Uhr nachts erreicht, und meldet zwei Bereitschaftswochen in Folge. Alle Daten sind erfunden.
+
 ## In zwei Minuten ausprobieren
 
 Braucht Python 3.12 oder neuer. Kein Server, kein Konto.
@@ -52,6 +58,13 @@ steps:
 
 - Sentinel verschickt keine Alarme. Das macht Alertmanager.
 - Kein Dashboard und kein Alarm-Router, anders als in den Specs.
+
+## Mitwirken und Sicherheit
+
+- **`main` ist geschützt.** Nur der Inhaber `Arnold1307` kann dort pushen oder Pull Requests mergen. Force-Push und Löschen von `main` sind für alle gesperrt.
+- **Änderungen von anderen** laufen über einen eigenen Branch oder Fork und einen Pull Request. Zuständig für das Review ist laut [CODEOWNERS](.github/CODEOWNERS) der Inhaber.
+- **Keine Geheimnisse ins Repo.** `.env`-Dateien und private Schlüssel sind per `.gitignore` ausgeschlossen; Secret Scanning mit Push Protection ist eingeschaltet.
+- **Sicherheitslücken** bitte vertraulich melden: [SECURITY.md](SECURITY.md).
 
 ## Mehr
 
